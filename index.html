@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tổng hợp app vay | Thông tin tham khảo</title>
+<meta name="description" content="So sánh nhanh các ứng dụng vay tiêu dùng: hạn mức, kỳ hạn, điều kiện. Thông tin tham khảo, đọc kỹ điều khoản trước khi vay.">
+<meta property="og:title" content="Tổng hợp app vay — so sánh nhanh">
+<meta property="og:description" content="Hạn mức, kỳ hạn, điều kiện của từng app trong 1 trang.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#fff; --ink:#14161f; --muted:#646a7d;
+    --line:#e6e8ef; --brand:#1f6feb; --brand-ink:#fff; --warn:#fff7e6; --warn-line:#f3d48a;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:480px;margin:0 auto;padding:20px 16px 40px}
+  header{text-align:center;padding:12px 0 20px}
+  .avatar{width:76px;height:76px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,#1f6feb,#7c4dff);
+          display:grid;place-items:center;color:#fff;font-weight:700;font-size:28px}
+  h1{font-size:22px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:14px;margin-top:4px}
+  .disclose{font-size:12px;color:var(--muted);background:#eef1f7;border-radius:10px;padding:8px 12px;margin-top:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+  .top{display:flex;align-items:center;gap:12px}
+  .logo{width:48px;height:48px;border-radius:12px;object-fit:cover;background:#eef1f7;flex:none;
+        display:grid;place-items:center;font-weight:700;color:var(--brand)}
+  .name{font-weight:700;font-size:17px}
+  .tag{display:inline-block;font-size:11px;font-weight:600;color:var(--brand);background:#e8f0fe;border-radius:999px;padding:2px 8px;margin-top:2px}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+  .fact{background:#f8f9fc;border-radius:10px;padding:8px 10px}
+  .fact b{display:block;font-size:14px}
+  .fact span{font-size:12px;color:var(--muted)}
+  .req{font-size:13px;color:var(--muted);margin-bottom:12px}
+  .btn{display:block;text-align:center;text-decoration:none;background:var(--brand);color:var(--brand-ink);
+       font-weight:700;font-size:16px;padding:14px;border-radius:12px;transition:transform .1s}
+  .btn:active{transform:scale(.98)}
+  .warn{background:var(--warn);border:1px solid var(--warn-line);border-radius:var(--radius);padding:14px 16px;font-size:13px;margin:20px 0 12px}
+  .warn h2{font-size:15px;margin-bottom:6px}
+  .warn ul{padding-left:18px}
+  .warn li{margin:3px 0}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:14px}
+  summary{font-weight:600;cursor:pointer}
+  details p{margin-top:8px;color:var(--muted)}
+  h2.sec{font-size:16px;margin:22px 0 10px}
+  footer{text-align:center;font-size:12px;color:var(--muted);margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="avatar" id="avatar">V</div>
+    <h1 id="siteTitle">Tổng hợp app vay</h1>
+    <p class="sub" id="siteSub">So sánh nhanh hạn mức, kỳ hạn, điều kiện</p>
+    <p class="disclose">Trang có chứa link tiếp thị liên kết. Mình có thể nhận hoa hồng khi bạn đăng ký qua link, bạn không mất thêm phí.</p>
+  </header>
+
+  <main id="list"></main>
+
+  <section class="warn">
+    <h2>⚠️ Đọc trước khi vay</h2>
+    <ul>
+      <li>Thông tin trên trang chỉ để tham khảo. Hạn mức, lãi suất và phí thực tế do đơn vị cho vay quyết định sau khi xét duyệt.</li>
+      <li>Đọc kỹ hợp đồng: lãi suất năm, phí dịch vụ, phí phạt trả chậm.</li>
+      <li>Chỉ vay số tiền bạn chắc chắn trả được đúng hạn.</li>
+      <li>Không chuyển bất kỳ khoản "phí trước" nào để được giải ngân — đó là dấu hiệu lừa đảo.</li>
+      <li>Ưu tiên đơn vị được cấp phép (công ty tài chính, ngân hàng).</li>
+    </ul>
+  </section>
+
+  <h2 class="sec">Câu hỏi thường gặp</h2>
+  <details><summary>Cần giấy tờ gì để đăng ký?</summary><p>Thường chỉ cần CCCD gắn chip và số điện thoại chính chủ. Mỗi app có thể yêu cầu thêm thông tin thu nhập.</p></details>
+  <details><summary>Bao lâu thì được duyệt?</summary><p>Tùy app, thường từ vài phút đến 1–2 ngày làm việc. Không app nào được đảm bảo duyệt 100%.</p></details>
+  <details><summary>Đăng ký qua link này có mất phí không?</summary><p>Không. Bạn đăng ký trực tiếp trên trang/app chính thức của đơn vị cho vay.</p></details>
+
+  <footer>
+    <p id="footerName">© 2026</p>
+    <p style="margin-top:6px">Trang này không phải đơn vị cho vay và không thu phí của người vay.</p>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   CHỈNH SỬA Ở ĐÂY — thay tiêu đề, mô tả và link AccessTrade
+   ============================================================ */
+const SITE = {
+  title: "Tổng hợp app vay",
+  sub: "So sánh nhanh hạn mức, kỳ hạn, điều kiện",
+  avatarText: "V",
+  footer: "© 2026 vvay.online"
+};
+
+const APPS = [
+  {
+    name: "Tên App 1",
+    tag: "Duyệt nhanh",
+    logo: "",
+    limit: "Đến 10 triệu",
+    term: "3 – 12 tháng",
+    rate: "Xem trên app",
+    age: "Từ 20 tuổi",
+    requirement: "CCCD gắn chip, SĐT chính chủ",
+    link: "https://LINK-ACCESSTRADE-1",
+    cta: "Đăng ký App 1"
+  },
+  {
+    name: "Tên App 2",
+    tag: "",
+    logo: "",
+    limit: "Đến 20 triệu",
+    term: "6 – 24 tháng",
+    rate: "Xem trên app",
+    age: "Từ 20 tuổi",
+    requirement: "CCCD, chứng minh thu nhập",
+    link: "https://LINK-ACCESSTRADE-2",
+    cta: "Đăng ký App 2"
+  },
+  {
+    name: "Tên App 3",
+    tag: "",
+    logo: "",
+    limit: "Đến 5 triệu",
+    term: "1 – 6 tháng",
+    rate: "Xem trên app",
+    age: "Từ 18 tuổi",
+    requirement: "CCCD gắn chip",
+    link: "https://LINK-ACCESSTRADE-3",
+    cta: "Đăng ký App 3"
+  }
+];
+/* ============================================================ */
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+document.getElementById("siteTitle").textContent = SITE.title;
+document.getElementById("siteSub").textContent = SITE.sub;
+document.getElementById("avatar").textContent = SITE.avatarText;
+document.getElementById("footerName").textContent = SITE.footer;
+document.title = SITE.title;
+
+document.getElementById("list").innerHTML = APPS.map(a => `
+  <article class="card">
+    <div class="top">
+      ${a.logo ? `<img class="logo" src="${esc(a.logo)}" alt="${esc(a.name)}">`
+               : `<div class="logo">${esc(a.name.charAt(0))}</div>`}
+      <div>
+        <div class="name">${esc(a.name)}</div>
+        ${a.tag ? `<span class="tag">${esc(a.tag)}</span>` : ""}
+      </div>
+    </div>
+    <div class="facts">
+      <div class="fact"><span>Hạn mức</span><b>${esc(a.limit)}</b></div>
+      <div class="fact"><span>Kỳ hạn</span><b>${esc(a.term)}</b></div>
+      <div class="fact"><span>Lãi suất</span><b>${esc(a.rate)}</b></div>
+      <div class="fact"><span>Độ tuổi</span><b>${esc(a.age)}</b></div>
+    </div>
+    <p class="req">Điều kiện: ${esc(a.requirement)}</p>
+    <a class="btn" href="${esc(a.link)}" target="_blank" rel="nofollow sponsored noopener">${esc(a.cta)} →</a>
+  </article>`).join("");
+</script>
+</body>
+</html>

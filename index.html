@@ -3,41 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tổng hợp app vay | Thông tin tham khảo</title>
-<meta name="description" content="So sánh nhanh các ứng dụng vay tiêu dùng: hạn mức, kỳ hạn, điều kiện. Thông tin tham khảo, đọc kỹ điều khoản trước khi vay.">
-<meta property="og:title" content="Tổng hợp app vay — so sánh nhanh">
-<meta property="og:description" content="Hạn mức, kỳ hạn, điều kiện của từng app trong 1 trang.">
+<title>Vay & Bảo hiểm online | vvay.online</title>
+<meta name="description" content="Tổng hợp app vay, thẻ tín dụng và bảo hiểm online: hạn mức, độ tuổi, điều kiện. Thông tin tham khảo, đọc kỹ điều khoản trước khi đăng ký.">
+<meta property="og:title" content="Vay & Bảo hiểm online — so sánh nhanh">
+<meta property="og:description" content="Hạn mức, độ tuổi, điều kiện của từng app trong 1 trang.">
 <meta property="og:type" content="website">
 <style>
-  :root{
-    --bg:#f6f7fb; --card:#fff; --ink:#14161f; --muted:#646a7d;
-    --line:#e6e8ef; --brand:#1f6feb; --brand-ink:#fff; --warn:#fff7e6; --warn-line:#f3d48a;
-    --radius:16px;
-  }
+  :root{--bg:#f6f7fb;--card:#fff;--ink:#14161f;--muted:#646a7d;--line:#e6e8ef;--brand:#1f6feb;--warn:#fff7e6;--warn-line:#f3d48a;--radius:16px}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-       background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
   .wrap{max-width:480px;margin:0 auto;padding:20px 16px 40px}
   header{text-align:center;padding:12px 0 20px}
-  .avatar{width:76px;height:76px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,#1f6feb,#7c4dff);
-          display:grid;place-items:center;color:#fff;font-weight:700;font-size:28px}
+  .avatar{width:76px;height:76px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,#1f6feb,#7c4dff);display:grid;place-items:center;color:#fff;font-weight:700;font-size:28px}
   h1{font-size:22px;letter-spacing:-.01em}
   .sub{color:var(--muted);font-size:14px;margin-top:4px}
   .disclose{font-size:12px;color:var(--muted);background:#eef1f7;border-radius:10px;padding:8px 12px;margin-top:12px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
-  .top{display:flex;align-items:center;gap:12px}
-  .logo{width:48px;height:48px;border-radius:12px;object-fit:cover;background:#eef1f7;flex:none;
-        display:grid;place-items:center;font-weight:700;color:var(--brand)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:14px}
+  .banner{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#eef1f7}
+  .body{padding:14px 16px 16px}
   .name{font-weight:700;font-size:17px}
-  .tag{display:inline-block;font-size:11px;font-weight:600;color:var(--brand);background:#e8f0fe;border-radius:999px;padding:2px 8px;margin-top:2px}
-  .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+  .tag{display:inline-block;font-size:11px;font-weight:600;color:var(--brand);background:#e8f0fe;border-radius:999px;padding:2px 8px;margin-top:4px}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
   .fact{background:#f8f9fc;border-radius:10px;padding:8px 10px}
   .fact b{display:block;font-size:14px}
   .fact span{font-size:12px;color:var(--muted)}
   .req{font-size:13px;color:var(--muted);margin-bottom:12px}
-  .btn{display:block;text-align:center;text-decoration:none;background:var(--brand);color:var(--brand-ink);
-       font-weight:700;font-size:16px;padding:14px;border-radius:12px;transition:transform .1s}
-  .btn:active{transform:scale(.98)}
+  .btn{display:block;text-align:center;text-decoration:none;background:var(--brand);color:#fff;font-weight:700;font-size:16px;padding:14px;border-radius:12px}
+  .btn.off{background:#c9cdd8;pointer-events:none}
   .warn{background:var(--warn);border:1px solid var(--warn-line);border-radius:var(--radius);padding:14px 16px;font-size:13px;margin:20px 0 12px}
   .warn h2{font-size:15px;margin-bottom:6px}
   .warn ul{padding-left:18px}
@@ -51,116 +43,118 @@
 </head>
 <body>
 <div class="wrap">
-
   <header>
     <div class="avatar" id="avatar">V</div>
-    <h1 id="siteTitle">Tổng hợp app vay</h1>
-    <p class="sub" id="siteSub">So sánh nhanh hạn mức, kỳ hạn, điều kiện</p>
+    <h1 id="siteTitle"></h1>
+    <p class="sub" id="siteSub"></p>
     <p class="disclose">Trang có chứa link tiếp thị liên kết. Mình có thể nhận hoa hồng khi bạn đăng ký qua link, bạn không mất thêm phí.</p>
   </header>
 
   <main id="list"></main>
 
   <section class="warn">
-    <h2>⚠️ Đọc trước khi vay</h2>
+    <h2>⚠️ Đọc trước khi đăng ký</h2>
     <ul>
-      <li>Thông tin trên trang chỉ để tham khảo. Hạn mức, lãi suất và phí thực tế do đơn vị cho vay quyết định sau khi xét duyệt.</li>
+      <li>Thông tin trên trang chỉ để tham khảo. Hạn mức, lãi suất, kỳ hạn và phí thực tế do ngân hàng/công ty quyết định sau khi xét duyệt.</li>
       <li>Đọc kỹ hợp đồng: lãi suất năm, phí dịch vụ, phí phạt trả chậm.</li>
       <li>Chỉ vay số tiền bạn chắc chắn trả được đúng hạn.</li>
       <li>Không chuyển bất kỳ khoản "phí trước" nào để được giải ngân — đó là dấu hiệu lừa đảo.</li>
-      <li>Ưu tiên đơn vị được cấp phép (công ty tài chính, ngân hàng).</li>
     </ul>
   </section>
 
   <h2 class="sec">Câu hỏi thường gặp</h2>
-  <details><summary>Cần giấy tờ gì để đăng ký?</summary><p>Thường chỉ cần CCCD gắn chip và số điện thoại chính chủ. Mỗi app có thể yêu cầu thêm thông tin thu nhập.</p></details>
-  <details><summary>Bao lâu thì được duyệt?</summary><p>Tùy app, thường từ vài phút đến 1–2 ngày làm việc. Không app nào được đảm bảo duyệt 100%.</p></details>
-  <details><summary>Đăng ký qua link này có mất phí không?</summary><p>Không. Bạn đăng ký trực tiếp trên trang/app chính thức của đơn vị cho vay.</p></details>
+  <details><summary>Cần giấy tờ gì để đăng ký?</summary><p>Thường cần CCCD gắn chip và số điện thoại chính chủ. Một số app yêu cầu thêm thông tin thu nhập hoặc giấy tờ tài sản (ví dụ đăng ký xe với Tima).</p></details>
+  <details><summary>Bao lâu thì được duyệt?</summary><p>Tùy app, từ vài phút đến vài ngày làm việc. Không app nào được đảm bảo duyệt 100%.</p></details>
+  <details><summary>Đăng ký qua link này có mất phí không?</summary><p>Không. Bạn đăng ký trực tiếp trên app/trang chính thức của ngân hàng, công ty.</p></details>
 
   <footer>
-    <p id="footerName">© 2026</p>
-    <p style="margin-top:6px">Trang này không phải đơn vị cho vay và không thu phí của người vay.</p>
+    <p id="footerName"></p>
+    <p style="margin-top:6px">Trang này không phải đơn vị cho vay và không thu phí của người dùng.</p>
   </footer>
 </div>
 
 <script>
 /* ============================================================
-   CHỈNH SỬA Ở ĐÂY — thay tiêu đề, mô tả và link AccessTrade
+   CHỈNH SỬA Ở ĐÂY — tiêu đề, mô tả, link
+   - facts: các ô thông tin [Tên ô, Nội dung]
+   - link để trống "" thì nút sẽ hiện "Tạm ngưng"
    ============================================================ */
 const SITE = {
-  title: "Tổng hợp app vay",
-  sub: "So sánh nhanh hạn mức, kỳ hạn, điều kiện",
+  title: "Vay & Bảo hiểm online",
+  sub: "Tổng hợp app vay, thẻ tín dụng và bảo hiểm — xem nhanh điều kiện trước khi đăng ký",
   avatarText: "V",
   footer: "© 2026 vvay.online"
 };
 
 const APPS = [
   {
-    name: "Tên App 1",
-    tag: "Duyệt nhanh",
-    logo: "",
-    limit: "Đến 10 triệu",
-    term: "3 – 12 tháng",
-    rate: "Xem trên app",
-    age: "Từ 20 tuổi",
-    requirement: "CCCD gắn chip, SĐT chính chủ",
-    link: "https://LINK-ACCESSTRADE-1",
-    cta: "Đăng ký App 1"
+    name: "Cathay United Bank – Android",
+    tag: "Vay tín chấp ngân hàng",
+    image: "https://statics.oneat.org/oat/images/1F5F3UYaWG5qqM5EMc6dpAzM0ydOHUvTFO7ZCTW2.gif",
+    facts: [["Độ tuổi","23 – 54"],["Thu nhập","Từ 10 triệu/tháng"],["Hạn mức","Dùng tối đa 5 năm"],["Khu vực","HCM, HN, TP lớn"]],
+    requirement: "Chỉ cần CCCD. Đăng ký và giải ngân online trên app CUB Vietnam, rút tiền nhiều lần trong hạn mức.",
+    link: "https://shorten.asia/P2bvzDZS",
+    cta: "Tải app cho Android"
   },
   {
-    name: "Tên App 2",
-    tag: "",
-    logo: "",
-    limit: "Đến 20 triệu",
-    term: "6 – 24 tháng",
-    rate: "Xem trên app",
-    age: "Từ 20 tuổi",
-    requirement: "CCCD, chứng minh thu nhập",
-    link: "https://LINK-ACCESSTRADE-2",
-    cta: "Đăng ký App 2"
+    name: "Cathay United Bank – iPhone",
+    tag: "Vay tín chấp ngân hàng",
+    image: "https://statics.oneat.org/oat/images/AXFcwu0ApbhmJbPuLpCA6eTdz1LzIqjpTS6pe3q8.gif",
+    facts: [["Độ tuổi","23 – 54"],["Thu nhập","Từ 10 triệu/tháng"],["Hạn mức","Dùng tối đa 5 năm"],["Khu vực","HCM, HN, TP lớn"]],
+    requirement: "Chỉ cần CCCD. Đăng ký và giải ngân online trên app CUB Vietnam, rút tiền nhiều lần trong hạn mức.",
+    link: "https://shorten.asia/dEPeuWE2",
+    cta: "Tải app cho iPhone"
   },
   {
-    name: "Tên App 3",
-    tag: "",
-    logo: "",
-    limit: "Đến 5 triệu",
-    term: "1 – 6 tháng",
-    rate: "Xem trên app",
-    age: "Từ 18 tuổi",
-    requirement: "CCCD gắn chip",
-    link: "https://LINK-ACCESSTRADE-3",
-    cta: "Đăng ký App 3"
+    name: "Liobank – Thẻ 2 trong 1",
+    tag: "Thẻ tín dụng (OCB)",
+    image: "https://statics.oneat.org/oat/images/6auA5DqO69auxHW1owjOqJuXkKNJgIBkEhCmmWQw.jpg",
+    facts: [["Hạn mức","Đến 200 triệu"],["Miễn lãi","Đến 62 ngày"],["Hoàn tiền","Đến 10%"],["Phí thường niên","Miễn phí"]],
+    requirement: "Đăng ký 100% online, xác thực bằng CCCD (eKYC).",
+    link: "",
+    cta: "Đăng ký Liobank"
+  },
+  {
+    name: "Bảo hiểm Bảo Minh",
+    tag: "Bảo hiểm online",
+    image: "https://statics.oneat.org/oat/images/Rf6nsKuJSFWIxPU0ZvKMFSK1wbN18TVdzkrdsBYi.png",
+    facts: [["Xe","Ô tô, xe máy"],["Du lịch","Trong nước & quốc tế"],["Khác","Nhà tư nhân, tai nạn"],["Hình thức","Mua online"]],
+    requirement: "Chọn gói và thanh toán trực tuyến trên trang Bảo Minh.",
+    link: "https://shorten.asia/F83BVpEh",
+    cta: "Mua bảo hiểm Bảo Minh"
+  },
+  {
+    name: "Tima – Vay bằng đăng ký xe",
+    tag: "Vay có tài sản",
+    image: "https://statics.oneat.org/oat/images/P9LlYEbLMoHBKXasxrOTPspvT15xU6KNgHd5fyCw.jpg",
+    facts: [["Độ tuổi","18 – 65"],["Hạn mức","20 – 80 triệu (TFast)"],["Tài sản","Đăng ký ô tô"],["Giữ xe","Không giữ đăng ký"]],
+    requirement: "CCCD, sổ hộ khẩu, đăng ký và đăng kiểm ô tô. Hỗ trợ HN, HCM, Bình Dương, Đồng Nai, Bắc Ninh, Hải Dương, Thanh Hoá, Nghệ An và một số tỉnh lân cận.",
+    link: "https://shorten.asia/wbpUYseD",
+    cta: "Đăng ký vay Tima"
   }
 ];
 /* ============================================================ */
 
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 
 document.getElementById("siteTitle").textContent = SITE.title;
 document.getElementById("siteSub").textContent = SITE.sub;
 document.getElementById("avatar").textContent = SITE.avatarText;
 document.getElementById("footerName").textContent = SITE.footer;
-document.title = SITE.title;
 
-document.getElementById("list").innerHTML = APPS.map(a => `
-  <article class="card">
-    <div class="top">
-      ${a.logo ? `<img class="logo" src="${esc(a.logo)}" alt="${esc(a.name)}">`
-               : `<div class="logo">${esc(a.name.charAt(0))}</div>`}
-      <div>
-        <div class="name">${esc(a.name)}</div>
-        ${a.tag ? `<span class="tag">${esc(a.tag)}</span>` : ""}
-      </div>
-    </div>
-    <div class="facts">
-      <div class="fact"><span>Hạn mức</span><b>${esc(a.limit)}</b></div>
-      <div class="fact"><span>Kỳ hạn</span><b>${esc(a.term)}</b></div>
-      <div class="fact"><span>Lãi suất</span><b>${esc(a.rate)}</b></div>
-      <div class="fact"><span>Độ tuổi</span><b>${esc(a.age)}</b></div>
-    </div>
-    <p class="req">Điều kiện: ${esc(a.requirement)}</p>
-    <a class="btn" href="${esc(a.link)}" target="_blank" rel="nofollow sponsored noopener">${esc(a.cta)} →</a>
-  </article>`).join("");
+document.getElementById("list").innerHTML = APPS.map(function(a){
+  var facts = a.facts.map(function(f){ return '<div class="fact"><span>' + esc(f[0]) + '</span><b>' + esc(f[1]) + '</b></div>'; }).join("");
+  var btn = a.link
+    ? '<a class="btn" href="' + esc(a.link) + '" target="_blank" rel="nofollow sponsored noopener">' + esc(a.cta) + ' →</a>'
+    : '<span class="btn off">Tạm ngưng — đang cập nhật</span>';
+  return '<article class="card">'
+    + (a.image ? '<img class="banner" src="' + esc(a.image) + '" alt="' + esc(a.name) + '" loading="lazy">' : '')
+    + '<div class="body"><div class="name">' + esc(a.name) + '</div>'
+    + (a.tag ? '<span class="tag">' + esc(a.tag) + '</span>' : '')
+    + '<div class="facts">' + facts + '</div>'
+    + '<p class="req">Điều kiện: ' + esc(a.requirement) + '</p>'
+    + btn + '</div></article>';
+}).join("");
 </script>
 </body>
 </html>

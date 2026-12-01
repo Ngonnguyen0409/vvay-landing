@@ -19,8 +19,10 @@
   .sub{color:var(--muted);font-size:14px;margin-top:4px}
   .disclose{font-size:12px;color:var(--muted);background:#eef1f7;border-radius:10px;padding:8px 12px;margin-top:12px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:14px}
-  .banner{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#eef1f7}
+  .banner{display:block;width:100%;height:auto;background:#eef1f7}
   .body{padding:14px 16px 16px}
+  .top{display:flex;align-items:center;gap:12px}
+  .logo{width:48px;height:48px;border-radius:12px;flex:none;display:grid;place-items:center;font-weight:700;font-size:20px;color:#fff}
   .name{font-weight:700;font-size:17px}
   .tag{display:inline-block;font-size:11px;font-weight:600;color:var(--brand);background:#e8f0fe;border-radius:999px;padding:2px 8px;margin-top:4px}
   .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
@@ -75,7 +77,8 @@
 
 <script>
 /* ============================================================
-   CHỈNH SỬA Ở ĐÂY — tiêu đề, mô tả, link
+   CHỈNH SỬA Ở ĐÂY — tiêu đề, mô tả, link, hình
+   - image: link hình banner (để "" thì hiện ô chữ cái màu "color")
    - facts: các ô thông tin [Tên ô, Nội dung]
    - link để trống "" thì nút sẽ hiện "Tạm ngưng"
    ============================================================ */
@@ -90,7 +93,8 @@ const APPS = [
   {
     name: "Cathay United Bank – Android",
     tag: "Vay tín chấp ngân hàng",
-    image: "https://statics.oneat.org/oat/images/1F5F3UYaWG5qqM5EMc6dpAzM0ydOHUvTFO7ZCTW2.gif",
+    image: "https://statics.oneat.org/oat/images/Cn7JW9SZS5z12e4kPL6JzMba1JbnfYj7SohQ7OnG.jpg",
+    color: "#1a8f4c",
     facts: [["Độ tuổi","23 – 54"],["Thu nhập","Từ 10 triệu/tháng"],["Hạn mức","Dùng tối đa 5 năm"],["Khu vực","HCM, HN, TP lớn"]],
     requirement: "Chỉ cần CCCD. Đăng ký và giải ngân online trên app CUB Vietnam, rút tiền nhiều lần trong hạn mức.",
     link: "https://shorten.asia/P2bvzDZS",
@@ -99,7 +103,8 @@ const APPS = [
   {
     name: "Cathay United Bank – iPhone",
     tag: "Vay tín chấp ngân hàng",
-    image: "https://statics.oneat.org/oat/images/AXFcwu0ApbhmJbPuLpCA6eTdz1LzIqjpTS6pe3q8.gif",
+    image: "",
+    color: "#1a8f4c",
     facts: [["Độ tuổi","23 – 54"],["Thu nhập","Từ 10 triệu/tháng"],["Hạn mức","Dùng tối đa 5 năm"],["Khu vực","HCM, HN, TP lớn"]],
     requirement: "Chỉ cần CCCD. Đăng ký và giải ngân online trên app CUB Vietnam, rút tiền nhiều lần trong hạn mức.",
     link: "https://shorten.asia/dEPeuWE2",
@@ -108,7 +113,8 @@ const APPS = [
   {
     name: "Liobank – Thẻ 2 trong 1",
     tag: "Thẻ tín dụng (OCB)",
-    image: "https://statics.oneat.org/oat/images/6auA5DqO69auxHW1owjOqJuXkKNJgIBkEhCmmWQw.jpg",
+    image: "",
+    color: "#f26f21",
     facts: [["Hạn mức","Đến 200 triệu"],["Miễn lãi","Đến 62 ngày"],["Hoàn tiền","Đến 10%"],["Phí thường niên","Miễn phí"]],
     requirement: "Đăng ký 100% online, xác thực bằng CCCD (eKYC).",
     link: "",
@@ -117,7 +123,8 @@ const APPS = [
   {
     name: "Bảo hiểm Bảo Minh",
     tag: "Bảo hiểm online",
-    image: "https://statics.oneat.org/oat/images/Rf6nsKuJSFWIxPU0ZvKMFSK1wbN18TVdzkrdsBYi.png",
+    image: "",
+    color: "#c8102e",
     facts: [["Xe","Ô tô, xe máy"],["Du lịch","Trong nước & quốc tế"],["Khác","Nhà tư nhân, tai nạn"],["Hình thức","Mua online"]],
     requirement: "Chọn gói và thanh toán trực tuyến trên trang Bảo Minh.",
     link: "https://shorten.asia/F83BVpEh",
@@ -126,7 +133,8 @@ const APPS = [
   {
     name: "Tima – Vay bằng đăng ký xe",
     tag: "Vay có tài sản",
-    image: "https://statics.oneat.org/oat/images/P9LlYEbLMoHBKXasxrOTPspvT15xU6KNgHd5fyCw.jpg",
+    image: "https://statics.oneat.org/oat/images/F4laVEun9IdcaPwyvctqrQHMwRzcYBP9TWW5oWoB.png",
+    color: "#e8432e",
     facts: [["Độ tuổi","18 – 65"],["Hạn mức","20 – 80 triệu (TFast)"],["Tài sản","Đăng ký ô tô"],["Giữ xe","Không giữ đăng ký"]],
     requirement: "CCCD, sổ hộ khẩu, đăng ký và đăng kiểm ô tô. Hỗ trợ HN, HCM, Bình Dương, Đồng Nai, Bắc Ninh, Hải Dương, Thanh Hoá, Nghệ An và một số tỉnh lân cận.",
     link: "https://shorten.asia/wbpUYseD",
@@ -147,10 +155,13 @@ document.getElementById("list").innerHTML = APPS.map(function(a){
   var btn = a.link
     ? '<a class="btn" href="' + esc(a.link) + '" target="_blank" rel="nofollow sponsored noopener">' + esc(a.cta) + ' →</a>'
     : '<span class="btn off">Tạm ngưng — đang cập nhật</span>';
+  var head = '<div class="top">'
+    + (a.image ? '' : '<div class="logo" style="background:' + esc(a.color || "#1f6feb") + '">' + esc(a.name.charAt(0)) + '</div>')
+    + '<div><div class="name">' + esc(a.name) + '</div>'
+    + (a.tag ? '<span class="tag">' + esc(a.tag) + '</span>' : '') + '</div></div>';
   return '<article class="card">'
     + (a.image ? '<img class="banner" src="' + esc(a.image) + '" alt="' + esc(a.name) + '" loading="lazy">' : '')
-    + '<div class="body"><div class="name">' + esc(a.name) + '</div>'
-    + (a.tag ? '<span class="tag">' + esc(a.tag) + '</span>' : '')
+    + '<div class="body">' + head
     + '<div class="facts">' + facts + '</div>'
     + '<p class="req">Điều kiện: ' + esc(a.requirement) + '</p>'
     + btn + '</div></article>';
